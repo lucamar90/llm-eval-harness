@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-eval-harness"
+version = "0.1.0"
+description = "A tiny, dependency-light harness for evaluating LLM outputs with pluggable graders."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Luca Marullo" }]
+keywords = ["llm", "evaluation", "evals", "openai", "anthropic", "testing", "ai", "llm-as-judge"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Software Development :: Testing",
+    "Intended Audience :: Developers",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+openai = ["openai>=1.0"]
+anthropic = ["anthropic>=0.40"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+llm-eval = "llm_eval.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/lucamar90/llm-eval-harness"
+Issues = "https://github.com/lucamar90/llm-eval-harness/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["llm_eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
